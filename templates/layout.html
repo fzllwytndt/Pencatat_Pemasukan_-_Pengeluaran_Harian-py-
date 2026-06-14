@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>e-KAS - Pencatat Keuangan</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/custom.css') }}?v=3" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="topbar bg-primary text-white d-flex align-items-center">
+      <div class="topbar-brand pl-3"><a href="{{ url_for('dashboard') }}" class="text-white" style="text-decoration:none;font-weight:700;">e-KAS</a></div>
+  <div class="topbar-center mx-auto text-center">{{ current_date if current_date is defined else '' }}</div>
+      <div class="topbar-right pr-3 d-flex align-items-center">
+        <div class="mr-3 d-none d-md-block"><span id="topbar-date"></span></div>
+        {% if current_user.is_authenticated %}
+          <div class="mr-2">Hello, <strong>{{ current_user.username }}</strong></div>
+          <a class="btn btn-sm btn-outline-light" href="{{ url_for('logout') }}">Logout</a>
+        {% else %}
+          <a class="btn btn-sm btn-outline-light" href="{{ url_for('login') }}">Login</a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="app-body">
+      <aside class="sidebar">
+        <div class="sidebar-brand">e-KAS</div>
+        <div class="sidebar-user text-center">
+          <img src="https://via.placeholder.com/64" class="rounded-circle mb-2" alt="avatar">
+          <div class="username">{{ current_user.username if current_user.is_authenticated else 'Guest' }}</div>
+          <div class="status text-success">Online</div>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="{{ url_for('dashboard') }}"><i class="fa fa-tachometer-alt"></i> DASHBOARD</a>
+          <a href="#"><i class="fa fa-database"></i> MASTER DATA</a>
+          <a href="{{ url_for('list_transactions') }}"><i class="fa fa-money-bill-wave"></i> PEMASUKAN/PENGELUARAN</a>
+          <a href="{{ url_for('categories') }}"><i class="fa fa-tags"></i> KATEGORI</a>
+          <a href="{{ url_for('accounts') }}"><i class="fa fa-wallet"></i> AKUN</a>
+          <a href="{{ url_for('reports') }}"><i class="fa fa-file-alt"></i> LAPORAN</a>
+          <a href="#"><i class="fa fa-cogs"></i> SETTINGS</a>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <div class="container-fluid mt-3">
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          <div class="alert alert-info">
+            {% for m in messages %}{{ m }}<br>{% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+        </div>
+      </main>
+    </div>
+
+    <footer class="footer mt-4">
+      <div class="container">&copy; 2025 e-KAS</div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}?v=3"></script>
+    <script>
+      // set simple localized date in topbar
+      try{
+        var d = new Date();
+        var opts = { weekday: 'long', year: 'numeric', month: 'long', day: '2-digit'};
+        document.getElementById('topbar-date').textContent = d.toLocaleDateString(undefined, opts);
+      }catch(e){/* ignore */}
+    </script>
+  </body>
+</html>

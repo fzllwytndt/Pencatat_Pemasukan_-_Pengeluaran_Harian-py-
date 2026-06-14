@@ -1,0 +1,79 @@
+{% extends 'layout.html' %}
+{% block content %}
+
+<div class="row">
+  <div class="col-12">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h3 class="text-center">SELAMAT DATANG DI ADMIN PANEL</h3>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row metrics-row mb-3">
+  <div class="col-md-3">
+    <div class="stat-card orange">
+      <div class="title">PEMASUKAN</div>
+      <div class="amount">Rp. {{ income_today or 0 }}</div>
+      <div class="small">Hari Ini {{ today_str or '' }}</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="stat-card green">
+      <div class="title">PENGELUARAN</div>
+      <div class="amount">Rp. {{ expense_today or 0 }}</div>
+      <div class="small">Hari Ini {{ today_str or '' }}</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="stat-card red">
+      <div class="title">PEMASUKAN (BULAN)</div>
+      <div class="amount">Rp. {{ income_month or 0 }}</div>
+      <div class="small">Bulan {{ month_str or '' }}</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="stat-card blue">
+      <div class="title">PENGELUARAN (BULAN)</div>
+      <div class="amount">Rp. {{ expense_month or 0 }}</div>
+      <div class="small">Bulan {{ month_str or '' }}</div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-lg-8">
+    <div class="card">
+      <div class="card-body" style="min-height:340px;">
+        <h5>Pemasukan vs Pengeluaran Tahun {{ year_str or '' }}</h5>
+        <canvas id="barChart" style="width:100%;height:280px;"></canvas>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card">
+      <div class="card-body" style="min-height:340px;">
+        <h5>Saldo Bulan {{ month_str or '' }}</h5>
+        <canvas id="pieChart" style="width:100%;height:280px;"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function(){
+    var barEl = document.getElementById('barChart');
+    if(barEl){
+      var barCtx = barEl.getContext('2d');
+      new Chart(barCtx, { type: 'bar', data: {{ chart_data|tojson }}, options: { responsive:true, maintainAspectRatio:false } });
+    }
+    var pieEl = document.getElementById('pieChart');
+    if(pieEl){
+      var pieCtx = pieEl.getContext('2d');
+      new Chart(pieCtx, { type: 'doughnut', data: {{ pie_data|tojson }}, options: { responsive:true, maintainAspectRatio:false } });
+    }
+  });
+</script>
+
+{% endblock %}

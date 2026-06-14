@@ -1,0 +1,11 @@
+Flask==2.2.5
+Flask-Login==0.6.2
+Flask-WTF==1.1.1
+Flask-SQLAlchemy==3.0.3
+WTForms==3.0.1
+email-validator==1.2.1
+python-dotenv==1.0.0
+PyMySQL==1.0.3
+waitress==2.1.2
+Flask-Compress==1.13
+Werkzeug==2.2.3

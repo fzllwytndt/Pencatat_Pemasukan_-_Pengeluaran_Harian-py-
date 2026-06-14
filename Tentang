@@ -1,0 +1,13 @@
+Ringkasan proyek
+Ini adalah aplikasi web pencatat pemasukan dan pengeluaran harian.
+Fitur utamanya:
+autentikasi pengguna (register / login)
+CRUD transaksi, kategori, dan akun
+dashboard ringkasan dan grafik
+impor/ekspor CSV
+laporan periode
+Bahasa dan teknologi
+Bahasa utama: Python
+Framework web: Flask
+Database default: SQLite
+Frontend menggunakan HTML, CSS, JavaScript, dan Chart.js untuk grafik.

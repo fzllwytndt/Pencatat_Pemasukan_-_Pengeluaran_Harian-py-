@@ -1,0 +1,95 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="card mb-3">
+  <div class="card-body d-flex justify-content-between align-items-center">
+    <div>
+      <h5>Laporan</h5>
+      <p>Filter periode dan ekspor data transaksi.</p>
+    </div>
+    <div>
+      <form class="form-inline" method="get" action="{{ url_for('reports') }}">
+        <input type="date" name="start" value="{{ start }}" class="form-control mr-2">
+        <input type="date" name="end" value="{{ end }}" class="form-control mr-2">
+        <button class="btn btn-primary mr-2">Filter</button>
+        <a class="btn btn-success" href="{{ url_for('export_csv') }}">Export CSV</a>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-4">
+    <div class="card mb-3">
+      <div class="card mb-3">
+        <div class="card-body">
+          <h5>Laporan</h5>
+          <p>Filter periode dan ekspor data transaksi.</p>
+          <form class="form-row align-items-center" method="get" action="{{ url_for('reports') }}">
+            <div class="col-auto">
+              <label class="sr-only" for="periodSelect">Periode</label>
+              <select id="periodSelect" name="period" class="form-control" onchange="onPeriodChange()">
+                <option value="">Semua</option>
+                <option value="daily" {% if period=='daily' %}selected{% endif %}>Harian</option>
+                <option value="monthly" {% if period=='monthly' %}selected{% endif %}>Bulanan</option>
+                <option value="yearly" {% if period=='yearly' %}selected{% endif %}>Tahunan</option>
+              </select>
+            </div>
+            <div class="col-auto" id="inputDate">
+              <input type="date" name="date" id="dateInput" value="{{ start if period=='daily' else '' }}" class="form-control">
+            </div>
+            <div class="col-auto" id="inputMonth" style="display:none">
+              <input type="month" name="month" id="monthInput" value="{{ start[:7] if period=='monthly' and start }}" class="form-control">
+            </div>
+            <div class="col-auto" id="inputYear" style="display:none">
+              <input type="number" name="year" id="yearInput" min="2000" max="2100" placeholder="YYYY" value="{{ start[:4] if period=='yearly' and start }}" class="form-control">
+            </div>
+            <div class="col-auto">
+              <button class="btn btn-primary">Filter</button>
+              <a class="btn btn-success ml-2" href="{{ url_for('export_csv') }}">Export CSV</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+        <h6>Saldo</h6>
+        <h3>Rp. {{ '{:,}'.format(total_income - total_expense) }}</h3>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <h5>Detail Transaksi</h5>
+    <div class="table-responsive">
+    <table class="table table-sm table-striped">
+      <thead><tr><th>Tanggal</th><th>Keterangan</th><th>Tipe</th><th>Kategori</th><th>Akun</th><th>Jumlah</th></tr></thead>
+      <tbody>
+        {% for t in transactions %}
+        <tr>
+          <td>{{ t.date.strftime('%d/%m/%Y') }}</td>
+          <td>{{ t.description }}</td>
+          <td>{{ t.type }}</td>
+          <td>{{ t.category.name if t.category else '-' }}</td>
+          <td>{{ t.account.name if t.account else '-' }}</td>
+          <td>Rp. {{ '{:,}'.format(t.amount) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </div>
+</div>
+
+<script>
+function onPeriodChange(){
+  var p = document.getElementById('periodSelect').value;
+  document.getElementById('inputDate').style.display = (p=='daily' || p=='') ? 'inline-block' : 'none';
+  document.getElementById('inputMonth').style.display = (p=='monthly') ? 'inline-block' : 'none';
+  document.getElementById('inputYear').style.display = (p=='yearly') ? 'inline-block' : 'none';
+}
+// initialize on load
+document.addEventListener('DOMContentLoaded', function(){ onPeriodChange(); });
+</script>
+
+{% endblock %}

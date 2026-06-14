@@ -1,0 +1,63 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="card">
+  <div class="card-body">
+    <div class="d-flex justify-content-between mb-3">
+      <h5>List Transaksi</h5>
+      <div>
+        <a class="btn btn-success mr-2" href="{{ url_for('export_csv') }}"><i class="fa fa-file-csv mr-1"></i>Export CSV</a>
+        <a class="btn btn-secondary mr-2" href="{{ url_for('import_csv') }}"><i class="fa fa-file-import mr-1"></i>Import CSV</a>
+        <a class="btn btn-primary" href="{{ url_for('add_transaction') }}">Tambah</a>
+      </div>
+    </div>
+  <div class="table-responsive">
+  <table class="table table-striped">
+      <thead>
+        <tr><th>No</th><th>Tanggal</th><th>Keterangan</th><th>Kategori</th><th>Akun</th><th>Jumlah</th><th>Aksi</th></tr>
+      </thead>
+      <tbody>
+        {% set start = (transactions.page-1)*transactions.per_page %}
+        {% for t in transactions.items %}
+        <tr>
+          <td>{{ loop.index + start }}</td>
+          <td>{{ t.date.strftime('%d/%m/%Y') }}</td>
+          <td>{{ t.description }}</td>
+          <td>{{ t.category.name if t.category else '-' }}</td>
+          <td>{{ t.account.name if t.account else '-' }}</td>
+          <td>Rp. {{ '{:,}'.format(t.amount) }}</td>
+          <td>
+            <a class="btn btn-sm btn-info" href="{{ url_for('edit_transaction', id=t.id) }}">Edit</a>
+            <form method="post" action="{{ url_for('delete_transaction', id=t.id) }}" style="display:inline" onsubmit="return confirm('Hapus transaksi ini?')">
+              <button class="btn btn-sm btn-danger">Hapus</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+  </table>
+  </div>
+
+    <nav aria-label="Page navigation">
+      <ul class="pagination">
+        {% if transactions.has_prev %}
+          <li class="page-item"><a class="page-link" href="?page={{ transactions.prev_num }}">Previous</a></li>
+        {% else %}
+          <li class="page-item disabled"><span class="page-link">Previous</span></li>
+        {% endif %}
+        {% for p in transactions.iter_pages() %}
+          {% if p %}
+            <li class="page-item {% if p==transactions.page %}active{% endif %}"><a class="page-link" href="?page={{ p }}">{{ p }}</a></li>
+          {% else %}
+            <li class="page-item disabled"><span class="page-link">…</span></li>
+          {% endif %}
+        {% endfor %}
+        {% if transactions.has_next %}
+          <li class="page-item"><a class="page-link" href="?page={{ transactions.next_num }}">Next</a></li>
+        {% else %}
+          <li class="page-item disabled"><span class="page-link">Next</span></li>
+        {% endif %}
+      </ul>
+    </nav>
+  </div>
+</div>
+{% endblock %}

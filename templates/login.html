@@ -1,0 +1,20 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-body">
+        <h4 class="card-title">Login</h4>
+        <form method="post">
+          {{ form.hidden_tag() }}
+          <div class="form-group">{{ form.username.label }} {{ form.username(class_='form-control') }}</div>
+          <div class="form-group">{{ form.password.label }} {{ form.password(class_='form-control') }}</div>
+          <div class="form-group">{{ form.submit(class_='btn btn-primary') }}</div>
+        </form>
+        <hr>
+        <p>Belum punya akun? <a href="{{ url_for('register') }}">Daftar</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

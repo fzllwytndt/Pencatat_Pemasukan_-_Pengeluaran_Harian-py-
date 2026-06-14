@@ -1,0 +1,12 @@
+﻿python.exe : Traceback (most recent call last):
+At D:\semester 5\PAK ARVIAN\UAS\Pencatat_Pemasukan_&_Pengeluaran_Harian\run_app.ps1:64 char:17
++                 & $pythonExe $appScript *>&1 | Out-File -FilePath $lo ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "D:\semester 5\PAK ARVIAN\UAS\Pencatat_Pemasukan_&_Pengeluaran_Harian\run_server.py", line 8, in <module>
+    from app import create_app
+  File "D:\semester 5\PAK ARVIAN\UAS\Pencatat_Pemasukan_&_Pengeluaran_Harian\app.py", line 8, in <module>
+    from flask_compress import Compress
+ModuleNotFoundError: No module named 'flask_compress'
